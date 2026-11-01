@@ -8,9 +8,9 @@
 | Netpbm parser (P4-P7, PF, Pf) | `pas/prapnm.pas` | done |
 | model (counters, mixers, APM) | `pas/pramodel.pas` | first version |
 | codec stream, version 1 | `pas/pracodec.pas` | first version |
-| container (`.pra`) | | next |
-| command line (`pra`) | | |
-| BMP and HDR parsers | | |
+| container (`.pra`) | `pas/praformat.pas`, `pas/prapack.pas`, `pas/prafs.pas` | done |
+| command line (`pra`) | `pas/pracli.pas` | done |
+| BMP and HDR parsers | | next |
 | more formats | | see [[What PRA handles|What-PRA-handles]] |
 | zpaq-std plugin with a ZPAQL decoder | | later |
 

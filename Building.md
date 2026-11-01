@@ -9,12 +9,21 @@ cd PRA
 ./run_tests.sh
 ```
 
+Just the command:
+
+```sh
+mkdir -p build
+fpc -O3 -dPRA_FAST -Fupas -Fipas -FUbuild -obuild/pra pas/pracli.pas
+```
+
 `run_tests.sh` builds every test with range and overflow checks on and runs
 them; each test demands a minimum number of passing checks, so a test that
 silently runs nothing is a failure.
 
-The CI runs the same check on Linux (x86-64, x86, ARM64), macOS (ARM64) and
-Windows (x86-64, x86): `.github/test.sh`.
+The CI runs `.github/test.sh` on Linux (x86-64, x86, ARM64), macOS (ARM64)
+and Windows (x86-64, x86): the layer tests, the `pra` command, every sample
+compressed and extracted, and the SHA-256 of every `.pra` it wrote. A last
+job checks that all six platforms wrote the very same bytes.
 
 ## Notes
 

@@ -27,10 +27,14 @@ Files are recognised by their **content**, never by their extension.
 | MTV | RGB, 8 bits | done |
 | VIFF (.viff, .xv) | one image; bits, bytes, 16 bits, one band of floats; bands as planes | done |
 | VIPS (.v) | uncoded, 8 and 16 bits and floats; the XML after the pixels kept | done |
-| DDS | uncompressed: 8 to 32 bits, the wide Direct3D formats, volumes | done: the main surface; mipmaps kept as bytes for now |
+| DDS | uncompressed: 8 to 32 bits, the wide Direct3D formats, volumes, mipmaps, cube maps | done |
+| ICO, CUR | DIB entries (colours and AND mask), PNG entries kept as bytes | done |
+| DCX | several PCX | done |
 
-Not yet: the plain (ASCII) P1, P2 and P3; several Netpbm images in one file
-(the second one is kept as bytes); BMP with RLE4, RLE8, JPEG or PNG inside;
+Several Netpbm images in one file are each coded as an image.
+
+Not yet: the plain (ASCII) P1, P2 and P3; Windows 1.0 icons and cursors,
+OS/2's own icon format; BMP with RLE4, RLE8, JPEG or PNG inside;
 HDR in other orientations or written by other run-length coders; DDS
 compressed with DXT/BC (its blocks are not pixels).
 
@@ -45,11 +49,9 @@ see [[How it works|How-it-works]].
 ## Planned
 
 1. **Base, the rest:** BMP RLE4/RLE8, plain PNM.
-2. **The rest of the first batch: several images a file:** DCX (several
-   PCX), ICO/CUR, several Netpbm images, a DDS file's mipmaps.
-3. **Film and science:** DPX, Cineon, FITS, VICAR, uncompressed DICOM,
+2. **Film and science:** DPX, Cineon, FITS, VICAR, uncompressed DICOM,
    OpenEXR (uncompressed and RLE first).
-4. **Containers:** TIFF/BigTIFF (raw, PackBits), PSD, IFF ILBM, and others.
+3. **Containers:** TIFF/BigTIFF (raw, PackBits), PSD, IFF ILBM, and others.
 
 The full list, with the number of samples of each in the test corpus:
 [doc/FORMATS.md](https://github.com/YadeWira/PRA/blob/master/doc/FORMATS.md).

@@ -28,6 +28,12 @@ smaller. On the test corpus that takes them from 205 KB to 37 KB, a fifth
 less than xz on each; it matters most for small files, where the header
 can be a third of the file.
 
+A file of several images (an icon of several sizes, a DCX fax, a DDS
+texture's mipmaps) is cut into parts: images and bytes between them. Each
+image is coded as if it were a file of its own, and the file is the parts
+joined again. A part that is not an image PRA can code is kept as bytes,
+so such a file never fails as a whole.
+
 ## 2. Limits before anything
 
 The limits (image sides, samples a pixel, header size) live in one unit, and

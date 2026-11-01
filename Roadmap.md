@@ -16,7 +16,8 @@
 | TGA, PCX, SGI, Sun Raster, farbfeld, WBMP | `pas/praother.pas`, `pas/prarle.pas` | done |
 | XWD, MTV, VIFF, VIPS, uncompressed DDS | `pas/praother.pas` | done |
 | header and tail coded (stream version 2) | `pas/prabytes.pas` | done |
-| several images a file | | next: DCX, ICO/CUR, see [[What PRA handles|What-PRA-handles]] |
+| several images a file: ICO, CUR, DCX, Netpbm, DDS mipmaps (stream version 3) | `pas/praparts.pas` | done |
+| more formats | | next: BMP RLE, plain PNM, then batch 2; see [[What PRA handles|What-PRA-handles]] |
 | zpaq-std plugin with a ZPAQL decoder | | later |
 
 The repository's README keeps the same table up to date.

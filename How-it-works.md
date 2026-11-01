@@ -1,0 +1,47 @@
+# How it works
+
+PRA is built in layers, from the bottom up, and each layer has its own
+tests before the next one starts.
+
+## 1. Header, pixels, tail
+
+A parser does not convert an image: it finds where the pixels are and
+describes how they are laid out (width, height, samples a pixel, bits a
+sample, byte order, row size). The file is then three consecutive parts:
+
+```
+header  [0, dataOffset)                       kept as bytes
+pixels  [dataOffset, dataOffset + dataLength) modelled by the codec
+tail    [dataOffset + dataLength, end)        kept as bytes
+```
+
+Rebuilding the file is joining the three again. So a parser can be wrong
+about a file without losing a byte: the worst it can do is make compression
+worse. That is why the parsers are liberal (a sample above PGM's maxval is
+fine, and anything after the image is the tail) and strict only about one
+thing: the pixels have to be in the file.
+
+## 2. Limits before anything
+
+The limits (image sides, samples a pixel, header size) live in one unit, and
+the same function checks them when writing and when reading. Sizes are
+checked by division before anything is multiplied, so a hostile header
+cannot overflow them.
+
+## 3. The codec (in progress)
+
+The pixels go through a predictor and a context-mixing model into a binary
+arithmetic coder. The model works in **32-bit integers only, with no
+floating point**, so that:
+
+- every platform (x86, x86-64, ARM64; Linux, macOS, Windows) produces the
+  same bytes, which the CI checks;
+- a ZPAQL decoder can reproduce it, for a future
+  [zpaq-std](https://github.com/YadeWira/zpaq-std) plugin.
+
+## 4. Verified before written
+
+Compressing decompresses the result and compares it with the input before
+anything is written; if it does not come back the same, the file is stored
+as it is. The container carries the original's size and BLAKE3-128 hash, so
+damage after writing is caught on extraction.

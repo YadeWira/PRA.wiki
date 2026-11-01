@@ -22,7 +22,8 @@
 | TIFF, PSD, IFF; PackBits; copies of parts | `pas/praparts.pas`, `pas/praother.pas`, `pas/prarle.pas` | done |
 | match models (image stream version 4) | `pas/pracodec.pas` | done: photos 6.5% smaller, synthetic images 5.5% |
 | MIFF, XCF | `pas/praother.pas`, `pas/praparts.pas`, `pas/prarle.pas` | done |
-| more formats | | next: PICT; see [[What PRA handles|What-PRA-handles]] |
+| PICT | `pas/praparts.pas`, `pas/prarle.pas` | done |
+| more | | next: see [[What PRA handles|What-PRA-handles]] |
 | zpaq-std plugin with a ZPAQL decoder | | later |
 
 The repository's README keeps the same table up to date.

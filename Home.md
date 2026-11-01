@@ -25,7 +25,7 @@ checks the size and the BLAKE3 hash the `.pra` carries.
 > (binary and plain), PAM and PFM, BMP, Radiance HDR, TGA, PCX, SGI, Sun
 > Raster, farbfeld, WBMP, XWD, MTV, VIFF, VIPS, uncompressed DDS, ICO,
 > CUR, DCX, DPX, Cineon, FITS, VICAR, DICOM, uncompressed OpenEXR, TIFF,
-> PSD, IFF, MIFF and XCF work today: see [[Roadmap]].
+> PSD, IFF, MIFF, XCF and PICT work today: see [[Roadmap]].
 
 ## The family
 

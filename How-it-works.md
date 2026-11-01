@@ -52,7 +52,19 @@ that:
 - a ZPAQL decoder can reproduce it, for a future
   [zpaq-std](https://github.com/YadeWira/zpaq-std) plugin.
 
-## 4. Verified before written
+## 4. Run-length files, whoever wrote them
+
+A run-length coded file (TGA, PCX, SGI, Sun Raster) is its pixels plus the
+choices of the program that wrote it: where each packet starts, whether it
+is a run or a literal, how long it is. Given both, the file's bytes follow.
+So PRA decodes the pixels and gives them to the pixel coder like any
+others, and codes the choices on their own, in contexts of what a usual
+coder would have done at that point. A writer that follows the usual rule
+costs a fraction of a bit a packet; one that does not costs a little more,
+and still comes back byte for byte. Nothing has to be recognised: there is
+no list of known programs to fall off.
+
+## 5. Verified before written
 
 Compressing decompresses the result and compares it with the input before
 anything is written; if it does not come back the same, the file is stored

@@ -17,10 +17,20 @@ Files are recognised by their **content**, never by their extension.
 | PFM | PF (RGB) and Pf (gray), both byte orders | done |
 | BMP | uncompressed and bitfields; 1, 2, 4, 8, 16, 24 and 32 bits; Windows 3 to 5 and OS/2 headers; bottom-up and top-down | done |
 | Radiance HDR | RGBE and XYZE; flat lines, and run-length lines written by Radiance or by stb_image_write | done |
+| TGA | colour-mapped, true colour (16, 24, 32 bits) and grey; raw and run-length | done |
+| PCX | 1, 2, 4, 8 bits; 8-bit RGB/RGBA planes; EGA's 1-bit planes; with its palette | done |
+| SGI (.sgi, .rgb, .bw) | 1 to 4 channels, 8 and 16 bits; verbatim and run-length | done |
+| Sun Raster | 1, 8, 24, 32 bits; raw and run-length | done |
+| farbfeld | RGBA, 16 bits | done |
+| WBMP | type 0 | done |
 
 Not yet: the plain (ASCII) P1, P2 and P3; several Netpbm images in one file
 (the second one is kept as bytes); BMP with RLE4, RLE8, JPEG or PNG inside;
 HDR in other orientations or written by other run-length coders.
+
+Run-length coded files (TGA, PCX, SGI, Sun Raster) come back byte for byte
+whatever program wrote them: PRA keeps the writer's choices, not a guess of
+which program it was. See [[How it works|How-it-works]].
 
 Palette images (BMP of 1 to 8 bits) and gray images of a few levels are
 coded either as predicted intensities or as symbols, whichever is smaller:
@@ -29,8 +39,8 @@ see [[How it works|How-it-works]].
 ## Planned
 
 1. **Base, the rest:** BMP RLE4/RLE8, plain PNM.
-2. **Header + raw/RLE pixels:** TGA, PCX/DCX, SGI, Sun Raster, ICO/CUR,
-   WBMP, XWD, MTV, VIFF, VIPS, uncompressed DDS.
+2. **The rest of the first batch:** DCX (several PCX), ICO/CUR, XWD, MTV,
+   VIFF, VIPS, uncompressed DDS.
 3. **Film and science:** DPX, Cineon, FITS, VICAR, uncompressed DICOM,
    OpenEXR (uncompressed and RLE first).
 4. **Containers:** TIFF/BigTIFF (raw, PackBits), PSD, IFF ILBM, and others.

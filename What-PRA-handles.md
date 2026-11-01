@@ -8,23 +8,27 @@ Files are recognised by their **content**, never by their extension.
 
 ## Today
 
-| Format | Variants | Parser |
+| Format | Variants | |
 |---|---|---|
 | PBM | P4 (binary), rows padded to a byte | done |
 | PGM | P5, 8 and 16 bits | done |
 | PPM | P6, 8 and 16 bits | done |
 | PAM | P7, any DEPTH up to 256, 8 and 16 bits | done |
 | PFM | PF (RGB) and Pf (gray), both byte orders | done |
+| BMP | uncompressed and bitfields; 1, 2, 4, 8, 16, 24 and 32 bits; Windows 3 to 5 and OS/2 headers; bottom-up and top-down | done |
+| Radiance HDR | RGBE and XYZE; flat lines, and run-length lines written by Radiance or by stb_image_write | done |
 
-Not yet: the plain (ASCII) P1, P2 and P3, and several Netpbm images in one
-file (the second one is kept as bytes for now).
+Not yet: the plain (ASCII) P1, P2 and P3; several Netpbm images in one file
+(the second one is kept as bytes); BMP with RLE4, RLE8, JPEG or PNG inside;
+HDR in other orientations or written by other run-length coders.
 
-"Parser done" means PRA finds the pixels and their layout. The codec that
-compresses them comes next ([[Roadmap]]).
+Palette images (BMP of 1 to 8 bits) and gray images of a few levels are
+coded either as predicted intensities or as symbols, whichever is smaller:
+see [[How it works|How-it-works]].
 
 ## Planned
 
-1. **Base:** BMP (raw, RLE4, RLE8) and Radiance HDR (RGBE with its RLE).
+1. **Base, the rest:** BMP RLE4/RLE8, plain PNM.
 2. **Header + raw/RLE pixels:** TGA, PCX/DCX, SGI, Sun Raster, ICO/CUR,
    WBMP, XWD, MTV, VIFF, VIPS, uncompressed DDS.
 3. **Film and science:** DPX, Cineon, FITS, VICAR, uncompressed DICOM,

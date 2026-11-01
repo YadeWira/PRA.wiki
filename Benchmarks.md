@@ -1,17 +1,20 @@
 # Benchmarks
 
-Measured on 01/11/2026 with the first version of the codec (stream version
-1), on the local corpus of Netpbm files: 51 real files, 81.9 MB. Every file
-was compressed and decompressed, and compared with the original. A file a
-tool does not take counts at its own size.
+Measured on 01/11/2026 (stream version 1), on the Netpbm, BMP and Radiance
+HDR files of a local corpus: 92 real files, 136.3 MB. Every output was
+decompressed and compared with the original; a file a tool does not take,
+or that does not come back byte for byte, counts at its own size.
 
 | | size | packPNM 1.6d | PRA |
 |---|---|---|---|
-| all 51 files | 81.9 MB | 89.78% | **46.72%** |
-| the 31 files both take | 15.5 MB | 45.85% | **41.81%** |
+| all 92 files | 136.3 MB | 86.87% | **46.13%** |
+| the 61 files both give back | 29.3 MB | 38.85% | **34.47%** |
 
-On the files both take, PRA's output is 8.8% smaller. packPNM takes no PAM
-and no PFM; neither takes the plain (ASCII) P1, P2 and P3 files yet.
+On the files both give back, PRA's output is 11% smaller. packPNM gives
+back none of the HDR files (with `-p` it compresses them, but they do not
+come back), and takes no PAM, PFM, OS/2 2.x BMP or 32-bit BMP with
+bitfields. Note that packPNM's own `-ver` is not enough: on a PBM with two
+images it warns, drops the second one, and the result passes as compressed.
 
 Some files:
 
@@ -20,12 +23,17 @@ Some files:
 | abydos.ppm (800x600 RGB) | 1,440,015 | 162,239 | **84,258** |
 | sample_1920x1280.ppm | 7,372,817 | 3,007,624 | **2,731,248** |
 | lighthouse_rgb48.ppm (16-bit RGB) | 2,359,405 | 1,599,292 | **1,486,239** |
-| sample_1920x1280.pgm | 2,457,617 | 1,706,407 | **1,624,986** |
-| sample_1920x1280.pbm | 307,213 | 134,008 | **127,969** |
-| dragon.pgm (few gray levels) | 64,015 | **23,963** | 27,150 |
-| abydos.pam (RGBA) | 1,920,069 | not taken | **91,432** |
+| dragon.pgm (few gray levels) | 64,015 | 23,963 | **11,444** |
+| SWAN.BGA (8-bit palette BMP) | 787,226 | 189,350 | **120,672** |
+| example.bmp (24-bit) | 2,880,122 | 1,316,779 | **1,184,518** |
+| abydos.bmp (32-bit) | 1,920,138 | 173,703 | **90,976** |
+| sample_1920x1280.hdr | 8,261,033 | does not come back | **3,834,183** |
 | memorial.pfm (float RGB) | 4,718,613 | not taken | **840,233** |
 
-Where PRA loses (images of few gray levels, 15-byte files) is written down
-in [doc/CODEC.md](https://github.com/YadeWira/PRA/blob/master/doc/CODEC.md),
-with every step of the tuning.
+Where PRA loses: files of a few hundred bytes (its stream's own header)
+and one 24-bit BMP flag (588 against 546 bytes).
+
+Speed: about 0.2 to 0.4 MB/s each way, one thread. Not worked on yet.
+
+Every step of the tuning, and what was tried and dropped:
+[doc/CODEC.md](https://github.com/YadeWira/PRA/blob/master/doc/CODEC.md).

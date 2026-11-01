@@ -22,7 +22,7 @@ decompresses its own result and compares it with the input first, and `x`
 checks the size and the BLAKE3 hash the `.pra` carries.
 
 > **Status: in development (0.1.0, no release yet).** Binary PBM, PGM, PPM,
-> PAM and PFM work today; BMP and Radiance HDR come next: see [[Roadmap]].
+> PAM and PFM, BMP and Radiance HDR work today: see [[Roadmap]].
 
 ## Pages
 

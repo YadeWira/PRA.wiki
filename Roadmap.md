@@ -10,7 +10,8 @@
 | codec stream, version 1 | `pas/pracodec.pas` | first version |
 | container (`.pra`) | `pas/praformat.pas`, `pas/prapack.pas`, `pas/prafs.pas` | done |
 | command line (`pra`) | `pas/pracli.pas` | done |
-| BMP and HDR parsers | | next |
+| BMP and Radiance HDR parsers | `pas/prabmp.pas`, `pas/prahdr.pas` | done |
+| speed | | next: about 0.3 MB/s today |
 | more formats | | see [[What PRA handles|What-PRA-handles]] |
 | zpaq-std plugin with a ZPAQL decoder | | later |
 

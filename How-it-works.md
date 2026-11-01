@@ -36,7 +36,12 @@ predictors blended by how well each did around the pixel. The residual is
 coded bit by bit (its length, its bits, its sign) through 10 contexts mixed
 by two mixers and refined by an APM, into a binary arithmetic coder.
 1-bit images have their own model of neighbouring pixels, and 32-bit floats
-are coded as two 16-bit halves. The details and every measurement:
+are coded as two 16-bit halves. An image of one channel of up to 8 bits is
+coded twice, as intensities and as symbols (each value whole, in contexts
+of the exact neighbouring values), and the smaller is kept: that is what
+palette BMPs and drawings need. A Radiance HDR file's run-length lines are
+decoded, and each line's coder is recorded so the lines can be written
+again byte for byte. The details and every measurement:
 [doc/CODEC.md](https://github.com/YadeWira/PRA/blob/master/doc/CODEC.md).
 
 The model works in **32-bit integers only, with no floating point**, so

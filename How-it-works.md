@@ -28,11 +28,19 @@ the same function checks them when writing and when reading. Sizes are
 checked by division before anything is multiplied, so a hostile header
 cannot overflow them.
 
-## 3. The codec (in progress)
+## 3. The codec
 
-The pixels go through a predictor and a context-mixing model into a binary
-arithmetic coder. The model works in **32-bit integers only, with no
-floating point**, so that:
+Each sample is predicted from its neighbours: for red and blue, by the
+median predictor on their difference to green; for gray and green, by 12
+predictors blended by how well each did around the pixel. The residual is
+coded bit by bit (its length, its bits, its sign) through 10 contexts mixed
+by two mixers and refined by an APM, into a binary arithmetic coder.
+1-bit images have their own model of neighbouring pixels, and 32-bit floats
+are coded as two 16-bit halves. The details and every measurement:
+[doc/CODEC.md](https://github.com/YadeWira/PRA/blob/master/doc/CODEC.md).
+
+The model works in **32-bit integers only, with no floating point**, so
+that:
 
 - every platform (x86, x86-64, ARM64; Linux, macOS, Windows) produces the
   same bytes, which the CI checks;

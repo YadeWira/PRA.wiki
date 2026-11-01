@@ -21,6 +21,7 @@ read its files.
 - [[Roadmap]]: what is done and what comes next
 - [[Building]]: from source, and running the tests
 - [[Source layout|Source-layout]]: for contributors
+- [[Benchmarks]]: against packPNM
 - [[FAQ]]
 
 The repository's documents go deeper: [FORMATS.md](https://github.com/YadeWira/PRA/blob/master/doc/FORMATS.md)

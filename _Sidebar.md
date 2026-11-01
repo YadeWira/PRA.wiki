@@ -5,4 +5,5 @@
 - [[Roadmap]]
 - [[Building]]
 - [[Source layout|Source-layout]]
+- [[Benchmarks]]
 - [[FAQ]]

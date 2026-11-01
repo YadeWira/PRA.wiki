@@ -15,6 +15,7 @@
 | independent bands, several threads | `pas/pracodec.pas` | done: up to 3.7 MB/s on 8 threads |
 | TGA, PCX, SGI, Sun Raster, farbfeld, WBMP | `pas/praother.pas`, `pas/prarle.pas` | done |
 | XWD, MTV, VIFF, VIPS, uncompressed DDS | `pas/praother.pas` | done |
+| header and tail coded (stream version 2) | `pas/prabytes.pas` | done |
 | several images a file | | next: DCX, ICO/CUR, see [[What PRA handles|What-PRA-handles]] |
 | zpaq-std plugin with a ZPAQL decoder | | later |
 

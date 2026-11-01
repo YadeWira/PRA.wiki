@@ -10,9 +10,9 @@ describes how they are laid out (width, height, samples a pixel, bits a
 sample, byte order, row size). The file is then three consecutive parts:
 
 ```
-header  [0, dataOffset)                       kept as bytes
+header  [0, dataOffset)                       its bytes, coded by a byte model
 pixels  [dataOffset, dataOffset + dataLength) modelled by the codec
-tail    [dataOffset + dataLength, end)        kept as bytes
+tail    [dataOffset + dataLength, end)        its bytes, coded by a byte model
 ```
 
 Rebuilding the file is joining the three again. So a parser can be wrong
@@ -20,6 +20,13 @@ about a file without losing a byte: the worst it can do is make compression
 worse. That is why the parsers are liberal (a sample above PGM's maxval is
 fine, and anything after the image is the tail) and strict only about one
 thing: the pixels have to be in the file.
+
+The header and the tail are not images, but they are not random either:
+fields of 2 and 4 bytes, names, palettes. A small model of their own
+(`prabytes`) codes them, or they are kept as they are when that is not
+smaller. On the test corpus that takes them from 205 KB to 37 KB, a fifth
+less than xz on each; it matters most for small files, where the header
+can be a third of the file.
 
 ## 2. Limits before anything
 

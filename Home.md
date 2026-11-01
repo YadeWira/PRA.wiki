@@ -11,8 +11,8 @@ PRA is the **spiritual successor** of
 codec and container of its own. It shares no code with packPNM and does not
 read its files.
 
-> **Status: in development.** There is no `pra` command yet. The layers
-> are being built bottom-up, each with its tests: see [[Roadmap]].
+> **Status: in development.** The codec works and verifies itself; the
+> `.pra` container and the `pra` command come next: see [[Roadmap]].
 
 ## Pages
 

@@ -21,7 +21,8 @@ Nothing is written under an output's name unless it verified: `a`
 decompresses its own result and compares it with the input first, and `x`
 checks the size and the BLAKE3 hash the `.pra` carries.
 
-> **Status: 0.1.0, the first release** ([the releases](https://github.com/YadeWira/PRA/releases)). PBM, PGM and PPM
+> **Status: 0.1.0, the first release** ([the releases](https://github.com/YadeWira/PRA/releases));
+> until 1.0.0 the formats may still change, from 1.0.0 they are read for ever. PBM, PGM and PPM
 > (binary and plain), PAM and PFM, BMP, Radiance HDR, TGA, PCX, SGI, Sun
 > Raster, farbfeld, WBMP, XWD, MTV, VIFF, VIPS, uncompressed DDS, ICO,
 > CUR, DCX, DPX, Cineon, FITS, VICAR, DICOM, uncompressed OpenEXR, TIFF,

@@ -7,7 +7,7 @@ byte**. It is written in FreePascal, with C and x86-64 assembly only where a
 measurement says they pay, and no libraries.
 
 PRA is the **spiritual successor** of
-[packPNM](https://github.com/YadeWira/packRAW): written from scratch, with a
+packPNM: written from scratch, with a
 codec and container of its own. It shares no code with packPNM and does not
 read its files.
 
@@ -21,12 +21,24 @@ Nothing is written under an output's name unless it verified: `a`
 decompresses its own result and compares it with the input first, and `x`
 checks the size and the BLAKE3 hash the `.pra` carries.
 
-> **Status: in development (0.1.0, no release yet).** Binary PBM, PGM, PPM,
-> PAM and PFM, BMP, Radiance HDR, TGA, PCX, SGI, Sun Raster, farbfeld,
-> WBMP, XWD, MTV, VIFF, VIPS, uncompressed DDS, ICO, CUR, DCX, DPX,
-> Cineon, FITS, VICAR, DICOM, uncompressed OpenEXR, TIFF, PSD and IFF
-> work today: see
-> [[Roadmap]].
+> **Status: in development (0.1.0, no release yet).** PBM, PGM and PPM
+> (binary and plain), PAM and PFM, BMP, Radiance HDR, TGA, PCX, SGI, Sun
+> Raster, farbfeld, WBMP, XWD, MTV, VIFF, VIPS, uncompressed DDS, ICO,
+> CUR, DCX, DPX, Cineon, FITS, VICAR, DICOM, uncompressed OpenEXR, TIFF,
+> PSD, IFF, MIFF and XCF work today: see [[Roadmap]].
+
+## The family
+
+PRA belongs to a family of recompressors that share that rule: the original
+comes back byte for byte, and nothing is written unless it verified.
+
+| Sibling | Formats | Successor of |
+|---|---|---|
+| [PMPA](https://github.com/YadeWira/PMPA) | MPEG audio (MP1, MP2, MP3) | [packMP3](https://github.com/YadeWira/packMP3), [packMP2](https://github.com/YadeWira/packMP2) |
+| **PRA** | raster images (PNM, BMP, HDR, TGA, PCX, ...) | packPNM |
+| [PPA](https://github.com/YadeWira/PPA) | the PNG family (PNG, APNG, MNG, JNG) | [packPNG](https://github.com/YadeWira/packPNG) |
+| [PAIA](https://github.com/YadeWira/PAIA) | animated images (GIF, WebP, FLI/FLC, ANI, ...) | (new) |
+| [PJA](https://github.com/YadeWira/PJA) | JPEG and JPEG-LS | [packJPG](https://github.com/YadeWira/packJPG) |
 
 ## Pages
 

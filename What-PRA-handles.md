@@ -39,6 +39,8 @@ Files are recognised by their **content**, never by their extension.
 | TIFF, BigTIFF | strips and tiles, uncompressed or PackBits; every page | done (LZW, Deflate, JPEG kept as bytes) |
 | PSD, PSB | the composite and each layer's channels and mask, raw or RLE | done (ZIP not yet) |
 | IFF | ILBM (1-8, 24, 32 planes), PBM, ACBM; ByteRun1 | done (RGBN, RGB8, mask planes not yet) |
+| MIFF | PseudoClass and DirectClass, 8 and 16 bits, ImageMagick's RLE | done (Zip, BZip not yet) |
+| XCF | GIMP versions 0-3, RLE tiles: layers, masks, channels | done |
 
 Several Netpbm images in one file are each coded as an image.
 
@@ -60,7 +62,7 @@ see [[How it works|How-it-works]].
 
 ## Planned
 
-1. **The rest of batch 3:** PICT, XCF, MIFF, Palm, Intergraph, VTF.
+1. **The rest of batch 3:** PICT (Palm, Intergraph and VTF left: tiny, G4, DXT).
 2. **A layer as the model of another:** PSD layers that nearly are their
    composite (now coded each on its own).
 3. **1-bit images:** a match model for their own coder (fonts, fax pages).

@@ -10,12 +10,12 @@ Files are recognised by their **content**, never by their extension.
 
 | Format | Variants | |
 |---|---|---|
-| PBM | P4 (binary), rows padded to a byte | done |
-| PGM | P5, 8 and 16 bits | done |
-| PPM | P6, 8 and 16 bits | done |
+| PBM | P4 (binary), rows padded to a byte; P1 (text) | done |
+| PGM | P5, 8 and 16 bits; P2 (text) | done |
+| PPM | P6, 8 and 16 bits; P3 (text) | done |
 | PAM | P7, any DEPTH up to 256, 8 and 16 bits | done |
 | PFM | PF (RGB) and Pf (gray), both byte orders | done |
-| BMP | uncompressed and bitfields; 1, 2, 4, 8, 16, 24 and 32 bits; Windows 3 to 5 and OS/2 headers; bottom-up and top-down | done |
+| BMP | uncompressed, bitfields, RLE8 and RLE4; 1, 2, 4, 8, 16, 24 and 32 bits; Windows 3 to 5 and OS/2 headers; bottom-up and top-down | done |
 | Radiance HDR | RGBE and XYZE; flat lines, and run-length lines written by Radiance or by stb_image_write | done |
 | TGA | colour-mapped, true colour (16, 24, 32 bits) and grey; raw and run-length | done |
 | PCX | 1, 2, 4, 8 bits; 8-bit RGB/RGBA planes; EGA's 1-bit planes; with its palette | done |
@@ -33,12 +33,15 @@ Files are recognised by their **content**, never by their extension.
 
 Several Netpbm images in one file are each coded as an image.
 
-Not yet: the plain (ASCII) P1, P2 and P3; Windows 1.0 icons and cursors,
-OS/2's own icon format; BMP with RLE4, RLE8, JPEG or PNG inside;
+Not yet: Windows 1.0 icons and cursors,
+OS/2's own icon format; BMP with JPEG or PNG inside;
 HDR in other orientations or written by other run-length coders; DDS
 compressed with DXT/BC (its blocks are not pixels).
 
-Run-length coded files (TGA, PCX, SGI, Sun Raster) come back byte for byte
+Plain Netpbm files come back with their writer's formatting (line
+lengths, padding, comments), whoever wrote them.
+
+Run-length coded files (TGA, PCX, SGI, Sun Raster, BMP) come back byte for byte
 whatever program wrote them: PRA keeps the writer's choices, not a guess of
 which program it was. See [[How it works|How-it-works]].
 
@@ -48,10 +51,9 @@ see [[How it works|How-it-works]].
 
 ## Planned
 
-1. **Base, the rest:** BMP RLE4/RLE8, plain PNM.
-2. **Film and science:** DPX, Cineon, FITS, VICAR, uncompressed DICOM,
+1. **Film and science:** DPX, Cineon, FITS, VICAR, uncompressed DICOM,
    OpenEXR (uncompressed and RLE first).
-3. **Containers:** TIFF/BigTIFF (raw, PackBits), PSD, IFF ILBM, and others.
+2. **Containers:** TIFF/BigTIFF (raw, PackBits), PSD, IFF ILBM, and others.
 
 The full list, with the number of samples of each in the test corpus:
 [doc/FORMATS.md](https://github.com/YadeWira/PRA/blob/master/doc/FORMATS.md).

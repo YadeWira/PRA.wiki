@@ -23,8 +23,8 @@ checks the size and the BLAKE3 hash the `.pra` carries.
 
 > **Status: in development (0.1.0, no release yet).** Binary PBM, PGM, PPM,
 > PAM and PFM, BMP, Radiance HDR, TGA, PCX, SGI, Sun Raster, farbfeld,
-> WBMP, XWD, MTV, VIFF, VIPS, uncompressed DDS, ICO, CUR and DCX work
-> today: see
+> WBMP, XWD, MTV, VIFF, VIPS, uncompressed DDS, ICO, CUR, DCX, DPX,
+> Cineon, FITS, VICAR, DICOM and uncompressed OpenEXR work today: see
 > [[Roadmap]].
 
 ## Pages

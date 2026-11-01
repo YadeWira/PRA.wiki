@@ -30,6 +30,12 @@ Files are recognised by their **content**, never by their extension.
 | DDS | uncompressed: 8 to 32 bits, the wide Direct3D formats, volumes, mipmaps, cube maps | done |
 | ICO, CUR | DIB entries (colours and AND mask), PNG entries kept as bytes | done |
 | DCX | several PCX | done |
+| DPX | 8, 10 (packed three to a word), 12, 16 bits, floats; one image element | done |
+| Cineon | 8 bits, 10 bits packed | done |
+| FITS | 8, 16 bits, floats; three planes | done |
+| VICAR | BYTE, HALF, REAL; bands in planes or interleaved | done |
+| DICOM | uncompressed: implicit and explicit VR, 8 and 16 bits, gray and RGB, frames | done |
+| OpenEXR | one part, scanlines, uncompressed; half or float | done (RLE, ZIP, PIZ, tiles not yet) |
 
 Several Netpbm images in one file are each coded as an image.
 
@@ -51,9 +57,7 @@ see [[How it works|How-it-works]].
 
 ## Planned
 
-1. **Film and science:** DPX, Cineon, FITS, VICAR, uncompressed DICOM,
-   OpenEXR (uncompressed and RLE first).
-2. **Containers:** TIFF/BigTIFF (raw, PackBits), PSD, IFF ILBM, and others.
+1. **Containers:** TIFF/BigTIFF (raw, PackBits), PSD, IFF ILBM, and others.
 
 The full list, with the number of samples of each in the test corpus:
 [doc/FORMATS.md](https://github.com/YadeWira/PRA/blob/master/doc/FORMATS.md).

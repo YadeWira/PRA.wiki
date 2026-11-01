@@ -18,7 +18,8 @@
 | header and tail coded (stream version 2) | `pas/prabytes.pas` | done |
 | several images a file: ICO, CUR, DCX, Netpbm, DDS mipmaps (stream version 3) | `pas/praparts.pas` | done |
 | BMP RLE8 and RLE4, plain PBM/PGM/PPM | `pas/prarle.pas`, `pas/praplain.pas` | done |
-| more formats | | next: batch 2 (DPX, Cineon, FITS, ...); see [[What PRA handles|What-PRA-handles]] |
+| DPX, Cineon, FITS, VICAR, DICOM, OpenEXR (uncompressed) | `pas/prasci.pas` | done |
+| more formats | | next: batch 3 (containers: TIFF, PSD, IFF ...); see [[What PRA handles|What-PRA-handles]] |
 | zpaq-std plugin with a ZPAQL decoder | | later |
 
 The repository's README keeps the same table up to date.

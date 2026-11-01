@@ -11,7 +11,7 @@
 | container (`.pra`) | `pas/praformat.pas`, `pas/prapack.pas`, `pas/prafs.pas` | done |
 | command line (`pra`) | `pas/pracli.pas` | done |
 | BMP and Radiance HDR parsers | `pas/prabmp.pas`, `pas/prahdr.pas` | done |
-| speed | | next: about 0.3 MB/s today |
+| speed, first pass | `pas/pramodel.pas` (SSE4.1), `pas/pracodec.pas` | done: 0.7 to 1.2 MB/s, from 0.3 |
 | more formats | | see [[What PRA handles|What-PRA-handles]] |
 | zpaq-std plugin with a ZPAQL decoder | | later |
 

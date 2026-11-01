@@ -33,7 +33,17 @@ Some files:
 Where PRA loses: files of a few hundred bytes (its stream's own header)
 and one 24-bit BMP flag (588 against 546 bytes).
 
-Speed: about 0.2 to 0.4 MB/s each way, one thread. Not worked on yet.
+Speed (01/11/2026, after the first speed pass): about 0.7 to 1.2 MB/s
+each way. `pra a` verifies on a second thread while it compresses, so it
+takes about as long as `pra x`:
+
+| file | size | `pra a` | `pra x` |
+|---|---|---|---|
+| sample_1920x1280.ppm (a noisy photo) | 7.37 MB | 10.9 s | 10.2 s |
+| abydos.ppm | 1.44 MB | 1.2 s | 1.1 s |
+
+The model's mixer runs in SSE4.1 assembly on x86-64 (with a Pascal twin
+everywhere else, giving the same bytes).
 
 Every step of the tuning, and what was tried and dropped:
 [doc/CODEC.md](https://github.com/YadeWira/PRA/blob/master/doc/CODEC.md).

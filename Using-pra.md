@@ -25,7 +25,7 @@ pra x -f image.pra                   # replace image.ppm (only with what verifie
 | `-o PATH` | output name with one input; a directory if it exists or ends in `/` |
 | `--output-dir=DIR` | output directory |
 | `-f`, `--force` | replace an existing output, only with something that verified |
-| `-th N`, `--threads=N` | files at once (default: the processors, up to 8) |
+| `-th N`, `--threads=N` | threads (default: the processors, up to 8): files at once, and what is left to each file's bands. The `.pra` is the same whatever the threads |
 | `--max-output=SIZE` | `x`: refuse a declared original above SIZE (`256M` by default; `K`, `M`, `G`; `0` = no limit) |
 | `--keep-corrupt` | `x`: an output that does not verify stays as `NAME.corrupt` |
 | `-n`, `--dry-run` | do everything but write |

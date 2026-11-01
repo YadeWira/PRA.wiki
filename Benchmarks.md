@@ -33,14 +33,18 @@ Some files:
 Where PRA loses: files of a few hundred bytes (its stream's own header)
 and one 24-bit BMP flag (588 against 546 bytes).
 
-Speed (01/11/2026, after the first speed pass): about 0.7 to 1.2 MB/s
-each way. `pra a` verifies on a second thread while it compresses, so it
-takes about as long as `pra x`:
+Speed (01/11/2026): `pra a` verifies on a second thread while it
+compresses, and an image is cut into independent bands of about 2 MiB that
+are coded and decoded at once, on as many threads (the processors, up to 8
+by default; the `.pra` is the same whatever the threads). Bands cost 0.04%
+on the tuning set.
 
 | file | size | `pra a` | `pra x` |
 |---|---|---|---|
-| sample_1920x1280.ppm (a noisy photo) | 7.37 MB | 10.9 s | 10.2 s |
-| abydos.ppm | 1.44 MB | 1.2 s | 1.1 s |
+| sample_1920x1280.ppm (a noisy photo) | 7.0 MB | 4.4 s | 3.8 s |
+| sample_1920x1280.pfm (float RGB) | 28.1 MB | 8.7 s | 7.6 s |
+| forest_path.hdr | 10.2 MB | 5.9 s | 5.0 s |
+| abydos.ppm (one band) | 1.4 MB | 1.3 s | 1.1 s |
 
 The model's mixer runs in SSE4.1 assembly on x86-64 (with a Pascal twin
 everywhere else, giving the same bytes).

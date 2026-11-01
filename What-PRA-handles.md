@@ -36,6 +36,9 @@ Files are recognised by their **content**, never by their extension.
 | VICAR | BYTE, HALF, REAL; bands in planes or interleaved | done |
 | DICOM | uncompressed: implicit and explicit VR, 8 and 16 bits, gray and RGB, frames | done |
 | OpenEXR | one part, scanlines, uncompressed; half or float | done (RLE, ZIP, PIZ, tiles not yet) |
+| TIFF, BigTIFF | strips and tiles, uncompressed or PackBits; every page | done (LZW, Deflate, JPEG kept as bytes) |
+| PSD, PSB | the composite and each layer's channels and mask, raw or RLE | done (ZIP not yet) |
+| IFF | ILBM (1-8, 24, 32 planes), PBM, ACBM; ByteRun1 | done (RGBN, RGB8, mask planes not yet) |
 
 Several Netpbm images in one file are each coded as an image.
 
@@ -57,7 +60,9 @@ see [[How it works|How-it-works]].
 
 ## Planned
 
-1. **Containers:** TIFF/BigTIFF (raw, PackBits), PSD, IFF ILBM, and others.
+1. **The rest of batch 3:** PICT, XCF, MIFF, Palm, Intergraph, VTF.
+2. **A match model:** for synthetic images and files that repeat
+   themselves (PSD layers that nearly are their composite).
 
 The full list, with the number of samples of each in the test corpus:
 [doc/FORMATS.md](https://github.com/YadeWira/PRA/blob/master/doc/FORMATS.md).

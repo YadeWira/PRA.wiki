@@ -14,7 +14,8 @@
 | speed, first pass | `pas/pramodel.pas` (SSE4.1), `pas/pracodec.pas` | done: 0.7 to 1.2 MB/s a thread, from 0.3 |
 | independent bands, several threads | `pas/pracodec.pas` | done: up to 3.7 MB/s on 8 threads |
 | TGA, PCX, SGI, Sun Raster, farbfeld, WBMP | `pas/praother.pas`, `pas/prarle.pas` | done |
-| more formats | | next: the rest of the first batch, see [[What PRA handles|What-PRA-handles]] |
+| XWD, MTV, VIFF, VIPS, uncompressed DDS | `pas/praother.pas` | done |
+| several images a file | | next: DCX, ICO/CUR, see [[What PRA handles|What-PRA-handles]] |
 | zpaq-std plugin with a ZPAQL decoder | | later |
 
 The repository's README keeps the same table up to date.

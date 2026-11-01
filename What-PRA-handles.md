@@ -23,10 +23,16 @@ Files are recognised by their **content**, never by their extension.
 | Sun Raster | 1, 8, 24, 32 bits; raw and run-length | done |
 | farbfeld | RGBA, 16 bits | done |
 | WBMP | type 0 | done |
+| XWD (.xwd) | 1, 4, 8, 16, 24, 32 bits; either byte order; padded rows | done |
+| MTV | RGB, 8 bits | done |
+| VIFF (.viff, .xv) | one image; bits, bytes, 16 bits, one band of floats; bands as planes | done |
+| VIPS (.v) | uncoded, 8 and 16 bits and floats; the XML after the pixels kept | done |
+| DDS | uncompressed: 8 to 32 bits, the wide Direct3D formats, volumes | done: the main surface; mipmaps kept as bytes for now |
 
 Not yet: the plain (ASCII) P1, P2 and P3; several Netpbm images in one file
 (the second one is kept as bytes); BMP with RLE4, RLE8, JPEG or PNG inside;
-HDR in other orientations or written by other run-length coders.
+HDR in other orientations or written by other run-length coders; DDS
+compressed with DXT/BC (its blocks are not pixels).
 
 Run-length coded files (TGA, PCX, SGI, Sun Raster) come back byte for byte
 whatever program wrote them: PRA keeps the writer's choices, not a guess of
@@ -39,8 +45,8 @@ see [[How it works|How-it-works]].
 ## Planned
 
 1. **Base, the rest:** BMP RLE4/RLE8, plain PNM.
-2. **The rest of the first batch:** DCX (several PCX), ICO/CUR, XWD, MTV,
-   VIFF, VIPS, uncompressed DDS.
+2. **The rest of the first batch: several images a file:** DCX (several
+   PCX), ICO/CUR, several Netpbm images, a DDS file's mipmaps.
 3. **Film and science:** DPX, Cineon, FITS, VICAR, uncompressed DICOM,
    OpenEXR (uncompressed and RLE first).
 4. **Containers:** TIFF/BigTIFF (raw, PackBits), PSD, IFF ILBM, and others.

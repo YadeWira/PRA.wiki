@@ -61,8 +61,9 @@ see [[How it works|How-it-works]].
 ## Planned
 
 1. **The rest of batch 3:** PICT, XCF, MIFF, Palm, Intergraph, VTF.
-2. **A match model:** for synthetic images and files that repeat
-   themselves (PSD layers that nearly are their composite).
+2. **A layer as the model of another:** PSD layers that nearly are their
+   composite (now coded each on its own).
+3. **1-bit images:** a match model for their own coder (fonts, fax pages).
 
 The full list, with the number of samples of each in the test corpus:
 [doc/FORMATS.md](https://github.com/YadeWira/PRA/blob/master/doc/FORMATS.md).

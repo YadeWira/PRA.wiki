@@ -20,7 +20,8 @@
 | BMP RLE8 and RLE4, plain PBM/PGM/PPM | `pas/prarle.pas`, `pas/praplain.pas` | done |
 | DPX, Cineon, FITS, VICAR, DICOM, OpenEXR (uncompressed) | `pas/prasci.pas` | done |
 | TIFF, PSD, IFF; PackBits; copies of parts | `pas/praparts.pas`, `pas/praother.pas`, `pas/prarle.pas` | done |
-| more formats | | next: the rest of batch 3 (PICT, XCF, MIFF, ...), a match model; see [[What PRA handles|What-PRA-handles]] |
+| match models (image stream version 4) | `pas/pracodec.pas` | done: photos 6.5% smaller, synthetic images 5.5% |
+| more formats | | next: the rest of batch 3 (PICT, XCF, MIFF, ...); see [[What PRA handles|What-PRA-handles]] |
 | zpaq-std plugin with a ZPAQL decoder | | later |
 
 The repository's README keeps the same table up to date.

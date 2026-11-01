@@ -48,6 +48,9 @@ median predictor on their difference to green; for gray and green, by 12
 predictors blended by how well each did around the pixel. The residual is
 coded bit by bit (its length, its bits, its sign) through 10 contexts mixed
 by two mixers and refined by an APM, into a binary arithmetic coder.
+Two match models add what the last time the same 2 (and 4) samples came
+in a row predicts for the next one: images repeat themselves more than
+one would think, photos too (6.5% smaller with them).
 1-bit images have their own model of neighbouring pixels, and 32-bit floats
 are coded as two 16-bit halves. An image of one channel of up to 8 bits is
 coded twice, as intensities and as symbols (each value whole, in contexts

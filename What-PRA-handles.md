@@ -38,7 +38,7 @@ Files are recognised by their **content**, never by their extension.
 | OpenEXR | one part, scanlines, uncompressed; half or float | done (RLE, ZIP, PIZ, tiles not yet) |
 | TIFF, BigTIFF | strips and tiles, uncompressed or PackBits; every page | done (LZW, Deflate, JPEG kept as bytes) |
 | PSD, PSB | the composite and each layer's channels and mask, raw or RLE | done (ZIP not yet) |
-| IFF | ILBM (1-8, 24, 32 planes), PBM, ACBM; ByteRun1 | done (RGBN, RGB8, mask planes not yet) |
+| IFF | ILBM (1-8, 24, 32 planes), PBM, ACBM; ByteRun1; RGBN, RGB8 (Impulse's runs) | done (mask planes not yet) |
 | MIFF | PseudoClass and DirectClass, 8 and 16 bits, ImageMagick's RLE | done (Zip, BZip not yet) |
 | XCF | GIMP versions 0-3, RLE tiles: layers, masks, channels | done |
 | PICT | versions 1 and 2, MacBinary; bitmaps, indices, 16 and 32 bits, PackBits rows; QuickTime raw | done (JPEG QuickTime kept as bytes) |

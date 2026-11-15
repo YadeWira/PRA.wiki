@@ -17,7 +17,7 @@ Each archive holds `pra` (`pra.exe` on Windows), the README, the license,
 NOTICE, the command's manual (`CLI.md`) and the list of formats
 (`FORMATS.md`). Unpack it and put `pra` somewhere on your `PATH`; there is
 nothing else to install. `pra selftest` then checks the binary on this
-processor (from the release after 0.1.0).
+processor (since 0.2.0).
 
 There is no zpaq-std plugin nor 7-Zip codec yet
 ([[The zpaq-std plugin|The-zpaq-std-plugin]], [[Library and 7-Zip|Library-and-7-Zip]]).

@@ -6,7 +6,7 @@ written. This page says what that means in practice, measured.
 ## Against packPNM
 
 On 15/11/2026, on 20 Netpbm and BMP files both take (6.8 MB: PBM, PGM,
-PPM, 1 to 32-bit BMP), PRA (the release after 0.1.0) and packPNM 1.6d:
+PPM, 1 to 32-bit BMP), PRA (0.2.0) and packPNM 1.6d:
 
 | | PRA | packPNM 1.6d |
 |---|---|---|

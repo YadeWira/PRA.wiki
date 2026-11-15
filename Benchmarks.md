@@ -2,7 +2,7 @@
 
 ## Against general-purpose compressors and packPNM
 
-Measured on 15/11/2026 with the release after 0.1.0 (stream versions 3 and
+Measured on 15/11/2026 with PRA 0.2.0 (stream versions 3 and
 4), on every file under 20 MB of a local corpus of raster formats (the
 family's corpus, `image/<format>`: 739 real files, 637.8 MB). Each tool's
 whole output against the set's input; every PRA output was extracted and

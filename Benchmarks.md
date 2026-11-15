@@ -34,10 +34,16 @@ Where PRA loses: files of a few hundred bytes (its stream's own header)
 and one 24-bit BMP flag (588 against 546 bytes).
 
 Speed (01/11/2026): `pra a` verifies on a second thread while it
-compresses, and an image is cut into independent bands of about 2 MiB that
+compresses, and an image is cut into independent bands of about 1 MiB that
 are coded and decoded at once, on as many threads (the processors, up to 8
-by default; the `.pra` is the same whatever the threads). Bands cost 0.04%
+by default; the `.pra` is the same whatever the threads). Bands cost 0.17%
 on the tuning set.
+
+Since 15/11/2026 the bands are 1 MiB (they were 2 MiB, which left a 7 MB
+photo in 3 bands, so more threads did not help). Measured both builds at
+the same moment, default threads: sample_1920x1280.ppm `a` 6.1 -> 3.0 s,
+`x` 5.8 -> 2.8 s, +0.22% in size; forest_path.hdr `a` 9.0 -> 7.7 s, +0.27%.
+The table below is from 01/11, with 2 MiB bands.
 
 | file | size | `pra a` | `pra x` |
 |---|---|---|---|

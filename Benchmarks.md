@@ -1,20 +1,65 @@
 # Benchmarks
 
-Measured on 01/11/2026 (stream version 1), on the Netpbm, BMP and Radiance
-HDR files of a local corpus: 92 real files, 136.3 MB. Every output was
-decompressed and compared with the original; a file a tool does not take,
-or that does not come back byte for byte, counts at its own size.
+## Against general-purpose compressors and packPNM
 
-| | size | packPNM 1.6d | PRA |
+Measured on 15/11/2026 with the release after 0.1.0 (stream versions 3 and
+4), on every file under 20 MB of a local corpus of raster formats (the
+family's corpus, `image/<format>`: 739 real files, 637.8 MB). Each tool's
+whole output against the set's input; every PRA output was extracted and
+compared, and so was packPNM's; a file a tool does not take, or that does
+not come back byte for byte, counts at its own size. xz `-9e`, zstd `-19
+--long=27`, packPNM 1.6d `-np` (only on the formats it takes); PRA `a -th 1`.
+
+| set | files | size | xz -9e | zstd -19 | packPNM 1.6d | PRA |
+|---|---|---|---|---|---|---|
+| Netpbm (PBM, PGM, PPM, PAM, PFM) | 51 | 52.4 MB | 33.66% | 37.20% | 84.04% | **22.04%** |
+| BMP | 42 | 24.7 MB | 27.21% | 30.03% | 61.43% | **16.90%** |
+| Radiance HDR | 10 | 29.7 MB | 72.64% | 78.67% | 100.00% | **53.72%** |
+| TIFF and BigTIFF | 130 | 162.9 MB | 66.03% | 69.52% | - | **61.00%** |
+| PSD | 12 | 30.4 MB | 36.47% | 41.05% | - | **29.08%** |
+| film and science (DPX, Cineon, FITS, VICAR, DICOM, OpenEXR) | 58 | 119.4 MB | 37.82% | 41.95% | - | **29.09%** |
+| IFF, MIFF, XCF, PICT | 220 | 75.2 MB | 53.49% | 58.89% | - | **45.96%** |
+| the rest (TGA, PCX, SGI, Sun, ICO, DDS, XWD, ...) | 216 | 143.0 MB | 42.95% | 48.14% | - | **27.12%** |
+| **all** | 739 | 637.8 MB | 48.83% | 53.19% | - | **38.88%** |
+
+PRA is the smallest on every set, about a fifth below xz overall. On TIFF
+most of what it does not model is LZW, Deflate or JPEG data (as bytes);
+Deflate will be recompressed with PPA's preflate. packPNM gives back none
+of the 10 HDR files (with `-p` it compresses them, but they do not come
+back).
+
+Speed: on that corpus, PRA took 2,157 s to compress and 1,468 s to extract
+on one thread each (0.30 and 0.43 MB/s). On 20 Netpbm and BMP files both
+take (6.8 MB; two Xeon E5-2697A v4; "8 at once": `pra -th 8`, packPNM 8
+processes):
+
+| | packPNM 1.6d | PRA |
+|---|---|---|
+| compress, 1 thread | **1.5 s** | 13.4 s |
+| decompress, 1 thread | **1.6 s** | 9.1 s |
+| compress, 8 at once | **0.35 s** | 2.7 s |
+| decompress, 8 at once | **0.45 s** | 3.2 s |
+
+packPNM is about 9 times faster; PRA's model (for every coded bit: 10 contexts,
+two mixers, an APM and the match models) runs the same both ways.
+
+## How it was measured
+
+[tools/bench_sets.py](https://github.com/YadeWira/PRA/blob/master/tools/bench_sets.py)
+`<pra> <packPNM> <corpus> <work dir>`: the sets are folders of the corpus,
+each file through every tool on its own (32 at once), PRA's and packPNM's
+outputs extracted and compared. The speed table: the same 20 files as the
+[[safety measurements|Safety-and-robustness]], timed with the wall clock.
+
+## Earlier: against packPNM on its own formats (01/11/2026)
+
+Before 0.1.0 (stream version 1), on the Netpbm, BMP and Radiance HDR files
+of the corpus: 92 real files, 136.3 MB.
+
+| | size | packPNM 1.6d | PRA (then) |
 |---|---|---|---|
 | all 92 files | 136.3 MB | 86.87% | **46.13%** |
 | the 61 files both give back | 29.3 MB | 38.85% | **34.47%** |
-
-On the files both give back, PRA's output is 11% smaller. packPNM gives
-back none of the HDR files (with `-p` it compresses them, but they do not
-come back), and takes no PAM, PFM, OS/2 2.x BMP or 32-bit BMP with
-bitfields. Note that packPNM's own `-ver` is not enough: on a PBM with two
-images it warns, drops the second one, and the result passes as compressed.
 
 Some files:
 
@@ -30,30 +75,21 @@ Some files:
 | sample_1920x1280.hdr | 8,261,033 | does not come back | **3,834,183** |
 | memorial.pfm (float RGB) | 4,718,613 | not taken | **840,233** |
 
-Where PRA loses: files of a few hundred bytes (its stream's own header)
-and one 24-bit BMP flag (588 against 546 bytes).
+Where PRA lost then: files of a few hundred bytes (its stream's own header)
+and one 24-bit BMP flag (588 against 546 bytes). The 0.1.0 release took
+the same files to 30.79% (doc/CODEC.md).
 
-Speed (01/11/2026): `pra a` verifies on a second thread while it
-compresses, and an image is cut into independent bands of about 1 MiB that
-are coded and decoded at once, on as many threads (the processors, up to 8
-by default; the `.pra` is the same whatever the threads). Bands cost 0.17%
-on the tuning set.
+## Bands and threads
 
-Since 15/11/2026 the bands are 1 MiB (they were 2 MiB, which left a 7 MB
-photo in 3 bands, so more threads did not help). Measured both builds at
+An image is cut into independent bands of about 1 MiB (since 15/11/2026;
+2 MiB before), coded and decoded at once on as many threads (the
+processors, up to 8 by default; the `.pra` is the same whatever the
+threads). Bands cost 0.17% on the tuning set. Measured both band sizes at
 the same moment, default threads: sample_1920x1280.ppm `a` 6.1 -> 3.0 s,
 `x` 5.8 -> 2.8 s, +0.22% in size; forest_path.hdr `a` 9.0 -> 7.7 s, +0.27%.
-The table below is from 01/11, with 2 MiB bands.
-
-| file | size | `pra a` | `pra x` |
-|---|---|---|---|
-| sample_1920x1280.ppm (a noisy photo) | 7.0 MB | 4.4 s | 3.8 s |
-| sample_1920x1280.pfm (float RGB) | 28.1 MB | 8.7 s | 7.6 s |
-| forest_path.hdr | 10.2 MB | 5.9 s | 5.0 s |
-| abydos.ppm (one band) | 1.4 MB | 1.3 s | 1.1 s |
 
 The model's mixer runs in SSE4.1 assembly on x86-64 (with a Pascal twin
-everywhere else, giving the same bytes).
+everywhere else, giving the same bytes; `--cpu=plain` takes it).
 
 Every step of the tuning, and what was tried and dropped:
 [doc/CODEC.md](https://github.com/YadeWira/PRA/blob/master/doc/CODEC.md).

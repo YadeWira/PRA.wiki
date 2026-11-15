@@ -6,7 +6,11 @@ strong entropy coding (PNG, GIF, JPEG, WebP, AVIF, QOI) are not its job.
 
 Files are recognised by their **content**, never by their extension.
 
-## Today
+## Modeled
+
+The pixels go through PRA's image model; everything around them (headers,
+palettes, tails, the bytes between a file's images) through its byte
+model. Versions: 0.1.0 unless said.
 
 | Format | Variants | |
 |---|---|---|
@@ -45,10 +49,21 @@ Files are recognised by their **content**, never by their extension.
 
 Several Netpbm images in one file are each coded as an image.
 
-Not yet: Windows 1.0 icons and cursors,
-OS/2's own icon format; BMP with JPEG or PNG inside;
-HDR in other orientations or written by other run-length coders; DDS
-compressed with DXT/BC (its blocks are not pixels).
+IFF RGBN and RGB8 come in the release after 0.1.0.
+
+## As bytes
+
+Inside a file PRA takes, what it does not model goes through its byte
+model, given back as it was: a TIFF's LZW, Deflate, JPEG and CCITT strips;
+a PSD's ZIP channels; a MIFF's Zip or BZip pixels; a QuickTime JPEG inside
+a PICT; an ICO's PNG entries. (Deflate will be recompressed with PPA's
+preflate, when its format is fixed.)
+
+Refused (`a` says why): Windows 1.0 icons and cursors, OS/2's own icon
+format; BMP with JPEG or PNG inside; HDR in other orientations or written
+by other run-length coders; DDS compressed with DXT/BC (its blocks are not
+pixels); and anything that is not one of the formats above (PNG, GIF,
+JPEG, WebP... are the family's other projects').
 
 Plain Netpbm files come back with their writer's formatting (line
 lengths, padding, comments), whoever wrote them.
@@ -61,12 +76,23 @@ Palette images (BMP of 1 to 8 bits) and gray images of a few levels are
 coded either as predicted intensities or as symbols, whichever is smaller:
 see [[How it works|How-it-works]].
 
+## Every case is checked
+
+`a` takes a file only if it comes back: each run-length or PackBits coding
+is rebuilt from the pixels and the writer's choices and compared, the
+stream is decoded and compared with the input, and only then is the `.pra`
+written. A file a parser misreads costs compression, never a byte: the
+worst case is the file coded as bytes, or refused. The repository's 122
+synthetic samples (every layout and coding above) and the local corpus
+(about 500 real files of every format, 464 MB) are taken through it at
+every change.
+
 ## Planned
 
-1. **Batch 3 is done** (Palm, Intergraph and VTF left: tiny, CCITT G4, DXT).
-2. **A layer as the model of another:** PSD layers that nearly are their
-   composite (now coded each on its own).
-3. **1-bit images:** a match model for their own coder (fonts, fax pages).
+- FITS of 32 and 64-bit integers and doubles, OpenEXR tiles and deep
+  images, DPX of several image elements (samples asked for, 15/11/2026).
+- Deflate inside TIFF, PSD and MIFF, with PPA's preflate.
+- The zpaq-std plugin.
 
 The full list, with the number of samples of each in the test corpus:
 [doc/FORMATS.md](https://github.com/YadeWira/PRA/blob/master/doc/FORMATS.md).

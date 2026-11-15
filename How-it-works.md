@@ -51,8 +51,13 @@ by two mixers and refined by an APM, into a binary arithmetic coder.
 Two match models add what the last time the same 2 (and 4) samples came
 in a row predicts for the next one: images repeat themselves more than
 one would think, photos too (6.5% smaller with them).
-1-bit images have their own model of neighbouring pixels, and 32-bit floats
-are coded as two 16-bit halves. An image of one channel of up to 8 bits is
+1-bit images have their own model of neighbouring pixels (with two match
+models of their own); 32-bit samples (floats, integers) are coded as two
+16-bit halves and 64-bit ones (FITS's integers and doubles) as four
+quarters, each after the one above it. A PSD's composite is coded with its
+layers' pixels as a third prediction. An image is cut into bands of about
+1 MiB, each with fresh models, so that bands are coded and decoded on
+several threads. An image of one channel of up to 8 bits is
 coded twice, as intensities and as symbols (each value whole, in contexts
 of the exact neighbouring values), and the smaller is kept: that is what
 palette BMPs and drawings need. A Radiance HDR file's run-length lines are
@@ -83,6 +88,8 @@ no list of known programs to fall off.
 ## 5. Verified before written
 
 Compressing decompresses the result and compares it with the input before
-anything is written; if it does not come back the same, the file is stored
-as it is. The container carries the original's size and BLAKE3-128 hash, so
-damage after writing is caught on extraction.
+anything is written (each band decoded on a thread of its own while it is
+coded); if it does not come back the same, the file is refused. The
+container carries the original's size and BLAKE3-128 hash, so damage after
+writing is caught on extraction; the output takes its name only once it is
+whole and on the disk ([[Safety and robustness|Safety-and-robustness]]).

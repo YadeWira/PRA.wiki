@@ -1,32 +1,23 @@
 # PRA
 
 **PRA** (packRaster Algorithm) recompresses raster images without loss:
-files whose pixels are stored raw or with a simple RLE (PNM, PAM, PFM, BMP,
-Radiance HDR, TGA, PCX and more), giving back the original **byte for
-byte**. It is written in FreePascal, with C and x86-64 assembly only where a
-measurement says they pay, and no libraries.
-
-PRA is the **spiritual successor** of
+Netpbm, BMP, Radiance HDR, TIFF, PSD, DPX, FITS, DICOM, OpenEXR and some
+forty more formats whose pixels are stored raw or with a simple run-length
+code. On a corpus of 638 MB of such files it makes 38.9% of their size
+(xz -9e: 48.8%), giving back every file **byte for byte**, verified before
+anything is written. It is the spiritual successor of
 [packPNM](https://github.com/packjpg/packPNM): written from scratch, with a
-codec and container of its own. It shares no code with packPNM and does not
-read its files.
+codec and container of its own, in FreePascal with some x86-64 assembly and
+no libraries.
 
 ```sh
 pra a image.ppm          # -> image.pra
 pra x image.pra          # -> image.ppm, the same file byte for byte
-pra list image.pra       # original size, stored size, hash
 ```
 
-Nothing is written under an output's name unless it verified: `a`
-decompresses its own result and compares it with the input first, and `x`
-checks the size and the BLAKE3 hash the `.pra` carries.
-
-> **Status: 0.1.0, the first release** ([the releases](https://github.com/YadeWira/PRA/releases));
-> until 1.0.0 the formats may still change, from 1.0.0 they are read for ever. PBM, PGM and PPM
-> (binary and plain), PAM and PFM, BMP, Radiance HDR, TGA, PCX, SGI, Sun
-> Raster, farbfeld, WBMP, XWD, MTV, VIFF, VIPS, uncompressed DDS, ICO,
-> CUR, DCX, DPX, Cineon, FITS, VICAR, DICOM, uncompressed OpenEXR, TIFF,
-> PSD, IFF, MIFF, XCF and PICT work today: see [[Roadmap]].
+The formats are not fixed yet: a 0.9.x release will fix them, and until
+then a release refuses a `.pra` it cannot read, never misreads it
+([doc/STABILITY.md](https://github.com/YadeWira/PRA/blob/master/doc/STABILITY.md)).
 
 ## The family
 
@@ -39,19 +30,32 @@ comes back byte for byte, and nothing is written unless it verified.
 | **PRA** | raster images (PNM, BMP, TIFF, PSD, HDR, ...) | [packPNM](https://github.com/packjpg/packPNM) |
 | [PPA](https://github.com/YadeWira/PPA) | the PNG family (PNG, APNG, MNG, JNG) | [packPNG](https://github.com/YadeWira/packPNG) |
 | [PAIA](https://github.com/YadeWira/PAIA) | animated images (GIF, WebP, FLI/FLC, ANI, ...) | (new) |
-| [PJA](https://github.com/YadeWira/PJA) | JPEG and JPEG-LS | [packJPG](https://github.com/YadeWira/packJPG) |
+| [POA](https://github.com/YadeWira/POA) | Ogg (Vorbis, Opus, FLAC, Speex, Theora) | (new) |
+| [PDA](https://github.com/YadeWira/PDA) | documents (PDF, Office, OpenDocument, EPUB, CHM, ...) | (new) |
+| [PJA](https://github.com/YadeWira/PJA) | JPEG, JPEG-LS and JPEG 2000 | [packJPG](https://github.com/YadeWira/packJPG) |
 
 ## Pages
 
-- [[Using pra|Using-pra]]: commands, switches, examples
-- [[What PRA handles|What-PRA-handles]]: the target formats and what works today
-- [[How it works|How-it-works]]: the design, layer by layer
-- [[Roadmap]]: what is done and what comes next
-- [[Building]]: from source, and running the tests
+- [[Installing]]: the release archives, checking them, macOS
+- [[Using pra|Using-pra]]: every command and switch, exit codes
+- [[What PRA handles|What-PRA-handles]]: the formats and variants, what goes as bytes
+- [[Benchmarks]]: against xz, zstd and packPNM, sizes and speed
+- [[Safety and robustness|Safety-and-robustness]]: damage, kills, links; what PRA does by design
+- [[Reporting bugs|Reporting-bugs]]: `pra report`, what it sends and what not
+- [[The zpaq-std plugin|The-zpaq-std-plugin]]: planned
+- [[Library and 7-Zip|Library-and-7-Zip]]: planned
+- [[Platforms]]: the six CI builds, the same bytes on each
+- [[Building]]: from source, and the test suites
 - [[Source layout|Source-layout]]: for contributors
-- [[Benchmarks]]: against packPNM
+- [[FreePascal pitfalls|FreePascal-pitfalls]]: the traps met
+- [[How it works|How-it-works]]: the design, layer by layer
+- [[Releases]]: what changed in each
 - [[FAQ]]
 
-The repository's documents go deeper: [FORMATS.md](https://github.com/YadeWira/PRA/blob/master/doc/FORMATS.md)
-(the target formats, with the sample corpus) and
-[POLICY.md](https://github.com/YadeWira/PRA/blob/master/doc/POLICY.md) (the limits and why).
+The repository's documents are the reference:
+[CLI.md](https://github.com/YadeWira/PRA/blob/master/doc/CLI.md) (the command),
+[CODEC.md](https://github.com/YadeWira/PRA/blob/master/doc/CODEC.md) (the codec, with its measurements),
+[FORMAT.md](https://github.com/YadeWira/PRA/blob/master/doc/FORMAT.md) (the `.pra` file),
+[FORMATS.md](https://github.com/YadeWira/PRA/blob/master/doc/FORMATS.md) (the formats, taken and planned),
+[STABILITY.md](https://github.com/YadeWira/PRA/blob/master/doc/STABILITY.md) and
+[POLICY.md](https://github.com/YadeWira/PRA/blob/master/doc/POLICY.md) (the limits).

@@ -49,7 +49,7 @@ model. Versions: 0.1.0 unless said.
 
 Several Netpbm images in one file are each coded as an image.
 
-IFF RGBN and RGB8 come in the release after 0.1.0.
+Since 0.2.0: IFF RGBN and RGB8; FITS of 32 and 64 bits and its extensions; bare DIBs, BMP cut short; BMP and TIFF after MacBinary; DPX of several elements.
 
 ## As bytes
 

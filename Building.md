@@ -1,14 +1,19 @@
 # Building
 
-You need **Free Pascal 3.2** and **python3** (source checks and the
-selftest's include). No libraries, no C compiler: PRA is Pascal with some
-x86-64 assembly.
+You need **Free Pascal 3.2**, a **C compiler** (gcc or clang; MinGW-w64's
+gcc on Windows) and **python3** (source checks and the selftest's
+include). No libraries: PRA is Pascal with some x86-64 assembly, and links
+PPA's deflate layer (`vendor/ppa`, partly C, copied as it is from PPA
+0.3.0) to rebuild Deflate streams bit for bit.
 
 ```sh
 git clone https://github.com/YadeWira/PRA
 cd PRA
 ./run_tests.sh                       # builds and tests everything
-fpc -O3 -dPRA_FAST -Fupas -Fipas -FUbuild -obuild/pra pas/pracli.pas   # just the command
+# just the command: the C part, then the Pascal
+sh scripts/build_c.sh build/c        # CC=... for another compiler ("gcc -m32", a MinGW one)
+fpc -O3 -dPRA_FAST -dPPA_FAST -Fupas -Fipas -Fuvendor/ppa/pas -Fivendor/ppa/pas -Fobuild/c \
+    -FUbuild -obuild/pra pas/pracli.pas
 ```
 
 `PRA_COMMIT=$(git rev-parse --short HEAD)` before `fpc` puts the commit in

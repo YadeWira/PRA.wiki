@@ -15,16 +15,17 @@ not come back byte for byte, counts at its own size. xz `-9e`, zstd `-19
 | Netpbm (PBM, PGM, PPM, PAM, PFM) | 51 | 52.4 MB | 33.66% | 37.20% | 84.04% | **22.04%** |
 | BMP | 42 | 24.7 MB | 27.21% | 30.03% | 61.43% | **16.90%** |
 | Radiance HDR | 10 | 29.7 MB | 72.64% | 78.67% | 100.00% | **53.72%** |
-| TIFF and BigTIFF | 130 | 162.9 MB | 66.03% | 69.52% | - | **61.00%** |
+| TIFF and BigTIFF | 131 | 162.9 MB | 66.03% | 69.52% | - | **58.30%** |
 | PSD | 12 | 30.4 MB | 36.47% | 41.05% | - | **29.08%** |
 | film and science (DPX, Cineon, FITS, VICAR, DICOM, OpenEXR) | 58 | 119.4 MB | 37.82% | 41.95% | - | **29.09%** |
 | IFF, MIFF, XCF, PICT | 220 | 75.2 MB | 53.49% | 58.89% | - | **45.96%** |
 | the rest (TGA, PCX, SGI, Sun, ICO, DDS, XWD, ...) | 216 | 143.0 MB | 42.95% | 48.14% | - | **27.12%** |
-| **all** | 739 | 637.8 MB | 48.83% | 53.19% | - | **38.88%** |
+| **all** | 740 | 637.8 MB | 48.83% | 53.19% | - | **38.19%** |
 
 PRA is the smallest on every set, about a fifth below xz overall. On TIFF
-most of what it does not model is LZW, Deflate or JPEG data (as bytes);
-Deflate will be recompressed with PPA's preflate. packPNM gives back none
+most of what it does not model is LZW or JPEG data (as bytes); its
+Deflate strips are unpacked, their pixels coded and the streams rebuilt
+bit for bit (TIFF measured again on 15/11/2026: 61.00% before). packPNM gives back none
 of the 10 HDR files (with `-p` it compresses them, but they do not come
 back).
 

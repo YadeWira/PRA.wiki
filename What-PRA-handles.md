@@ -40,7 +40,7 @@ model. Versions: 0.1.0 unless said.
 | VICAR | BYTE, HALF, REAL; bands in planes or interleaved | done |
 | DICOM | uncompressed: implicit and explicit VR, 8 and 16 bits, gray and RGB, frames | done |
 | OpenEXR | one part, scanlines, uncompressed; half or float | done (RLE, ZIP, PIZ, tiles not yet) |
-| TIFF, BigTIFF | strips and tiles, uncompressed or PackBits; every page | done (LZW, Deflate, JPEG kept as bytes) |
+| TIFF, BigTIFF | strips and tiles, uncompressed, PackBits or Deflate (with the horizontal predictor too); every page | done (LZW, JPEG kept as bytes) |
 | PSD, PSB | the composite and each layer's channels and mask, raw or RLE | done (ZIP not yet) |
 | IFF | ILBM (1-8, 24, 32 planes), PBM, ACBM; ByteRun1; RGBN, RGB8 (Impulse's runs) | done (mask planes not yet) |
 | MIFF | PseudoClass and DirectClass, 8 and 16 bits, ImageMagick's RLE | done (Zip, BZip not yet) |
@@ -49,15 +49,19 @@ model. Versions: 0.1.0 unless said.
 
 Several Netpbm images in one file are each coded as an image.
 
+Not yet released: Deflate inside TIFF; TIFF's 64-bit floats.
+
 Since 0.2.0: IFF RGBN and RGB8; FITS of 32 and 64 bits and its extensions; bare DIBs, BMP cut short; BMP and TIFF after MacBinary; DPX of several elements.
 
 ## As bytes
 
 Inside a file PRA takes, what it does not model goes through its byte
-model, given back as it was: a TIFF's LZW, Deflate, JPEG and CCITT strips;
+model, given back as it was: a TIFF's LZW, JPEG and CCITT strips;
 a PSD's ZIP channels; a MIFF's Zip or BZip pixels; a QuickTime JPEG inside
-a PICT; an ICO's PNG entries. (Deflate will be recompressed with PPA's
-preflate, when its format is fixed.)
+a PICT; an ICO's PNG entries. A TIFF's Deflate strips are unpacked (PPA's
+deflate layer rebuilds each stream bit for bit from its bytes and a
+recipe of a few bytes) and their pixels coded; when the samples are of a
+kind PRA does not code, their unpacked bytes go through the byte model.
 
 Refused (`a` says why): Windows 1.0 icons and cursors, OS/2's own icon
 format; BMP with JPEG or PNG inside; HDR in other orientations or written
@@ -91,7 +95,8 @@ every change.
 
 - FITS of 32 and 64-bit integers and doubles, OpenEXR tiles and deep
   images, DPX of several image elements (samples asked for, 15/11/2026).
-- Deflate inside TIFF, PSD and MIFF, with PPA's preflate.
+- Deflate inside PSD, MIFF and OpenEXR (ZIP), with PPA's deflate layer
+  (TIFF's is done).
 - The zpaq-std plugin.
 
 The full list, with the number of samples of each in the test corpus:

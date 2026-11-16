@@ -6,7 +6,7 @@
 | `pas/prablake3.pas` | BLAKE3-128 (from PJA) |
 | `pas/praarith.pas` | the binary arithmetic coder, and the stream a verifier reads while it is written (from PJA) |
 | `pas/pramodel.pas` | counters, mixers (SSE4.1 assembly and a Pascal twin), APM |
-| `pas/pracodec.pas` | the pixel model, the codec stream (versions 3 and 4), bands, the verification beside the coding |
+| `pas/pracodec.pas` | the pixel model, the codec stream (versions 3, 4 and 5), bands, Deflate parts, the verification beside the coding |
 | `pas/prabytes.pas` | the model of a header's and a tail's bytes |
 | `pas/praraster.pas`, `pas/pralimits.pas` | the layout a parser reports; every limit in one place |
 | `pas/prapnm.pas`, `pas/praplain.pas` | Netpbm, binary and plain text |
@@ -23,6 +23,8 @@
 | `pas/prasysinfo.pas`, `pas/pracpu.pas`, `pas/prastage.pas`, `pas/prathread.pas`, `pas/praconsole.pas` | the build and the machine, `--cpu`; processors; `--stats`'s stages; joining threads; UTF-8 on Windows consoles (from PJA) |
 | `pas/collisions.py` | finds identifiers that clash case-insensitively |
 | `pas/run_tests.sh`, `pas/tests/` | the suite: one `test_*.pas` per layer, `cli.sh`, `fuzz_decode` |
+| `vendor/ppa/` | PPA's deflate layer, copied as it is from PPA 0.3.0's release (`SHA256SUMS`): a deflate stream into its bytes and a recipe, and back bit for bit |
+| `scripts/build_c.sh` | builds that layer's C part |
 | `tests/` | small synthetic samples (`scripts/mksamples.py`; never real-world files) |
 | `tools/gen_selftest.py` | writes `pas/praselftest.inc` |
 | `scripts/` | the samples' generator; a 32-bit FreePascal for Linux |

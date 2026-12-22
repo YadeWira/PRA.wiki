@@ -62,7 +62,7 @@ pra a --json *.ppm > log.jsonl       # a JSON object a file, then a summary
 - An output is never written over without `-f`, and then only with
   something that verified. A run cut short never leaves a partial file
   under the output's name.
-- From the release after 0.2.0, an output that is its own input (or, on
+- Since 0.3.0, an output that is its own input (or, on
   Unix, a link to it) is refused even with `-f`. In 0.1.0 and 0.2.0,
   `pra a -f x.ppm -o x.ppm` replaces the image with its `.pra` (`pra x`
   gives it back): do not name the input as the output.
